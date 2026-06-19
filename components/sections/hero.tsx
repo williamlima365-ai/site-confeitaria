@@ -18,8 +18,21 @@ export function Hero() {
   return (
     <section className="bg-cream pt-4 sm:pt-6">
       <div className="container">
-        {/* Proporção 2:1 = a do arquivo, então a imagem aparece inteira (sem corte) */}
-        <div className="relative aspect-[2/1] w-full overflow-hidden rounded-lg">
+        {/* MOBILE: banner vertical 4:5, próprio para celular (não aparece no desktop).
+            Troque por renata-bolos-mobile-alt.jpg se preferir a outra opção. */}
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg sm:hidden">
+          <Image
+            src="/images/banner/renata-bolos-mobile.jpg"
+            alt={`${siteConfig.name} — bolos de brigadeiro e salgados artesanais`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+
+        {/* DESKTOP: banner 2:1 (inalterado) — oculto no mobile */}
+        <div className="relative hidden aspect-[2/1] w-full overflow-hidden rounded-lg sm:block">
           <Image
             src="/images/banner/renata-bolos-banner-1.png"
             alt={`${siteConfig.name} — bolos de brigadeiro e salgados artesanais`}
