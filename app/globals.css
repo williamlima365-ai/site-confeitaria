@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ============================================================================
+ * TOKENS DE COR — Doce Atelier (inspirado na Lindt)
+ * ============================================================================
+ * Valores em HSL (sem vírgulas) para suportar opacidade do Tailwind.
+ * >>> Para mudar a identidade visual, edite SOMENTE os valores abaixo. <<<
+ *
+ *   Fundo principal (marfim/creme)  #FAF6F0
+ *   Texto principal (chocolate)     #3A2419
+ *   Contraste escuro (rodapé)       #2A1A12
+ *   Acento premium (dourado)        #B08D57
+ *   Dourado claro                   #C9A86A
+ *   Bege de apoio                   #EDE3D7
+ * ============================================================================
+ */
+:root {
+  --cream: 36 50% 96%;
+  --chocolate: 20 40% 16%;
+  --chocolate-dark: 20 40% 12%;
+  --gold: 36 36% 52%;
+  --gold-light: 39 47% 60%;
+  --sand: 33 38% 89%;
+  --border: 30 25% 85%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-cream text-chocolate font-sans antialiased;
+    /* Renderização tipográfica mais refinada */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Títulos sempre na serifada, com tracking um pouco mais fechado */
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+
+  /* Foco visível para acessibilidade (navegação por teclado) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-cream;
+  }
+}
+
+@layer components {
+  /* Sobretítulo dourado, em maiúsculas espaçadas — assinatura visual premium */
+  .eyebrow {
+    @apply text-xs font-sans font-medium uppercase tracking-widest text-gold;
+  }
+
+  /* Linha divisória fina e elegante */
+  .hairline {
+    @apply h-px w-full bg-border;
+  }
+}
+
+/* Respeita usuários que pedem menos movimento (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
