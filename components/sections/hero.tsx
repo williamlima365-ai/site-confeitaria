@@ -7,7 +7,8 @@ import { Reveal } from "@/components/motion/reveal";
 
 /**
  * HERO — usa o banner da marca (gerado no Magnific) como visual principal.
- * O banner já traz o nome "Renata Bolos" e os produtos; aqui sobrepomos só os CTAs.
+ * O banner é exibido na proporção natural (2:1), SEM corte, em qualquer tela.
+ * Os CTAs ficam logo abaixo, centralizados sobre o fundo creme.
  *
  * >>> Para trocar o banner, substitua o arquivo em:
  *     public/images/banner/renata-bolos-banner-1.png
@@ -15,43 +16,45 @@ import { Reveal } from "@/components/motion/reveal";
  */
 export function Hero() {
   return (
-    <section className="relative flex min-h-[78vh] items-end overflow-hidden bg-cream sm:min-h-[80vh]">
-      {/* Banner da marca. object-left mantém o nome visível no recorte mobile. */}
-      <Image
-        src="/images/banner/renata-bolos-banner-1.png"
-        alt={`${siteConfig.name} — bolos de brigadeiro e salgados artesanais`}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-left"
-      />
-      {/* Gradiente suave na base para dar contraste aos botões */}
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-chocolate-dark/70 to-transparent" />
-
-      <div className="container relative pb-12 sm:pb-16">
-        {/* H1 acessível (o título visual já está no banner) */}
-        <h1 className="sr-only">
-          {siteConfig.name} — bolos de brigadeiro e salgados artesanais
-        </h1>
-        <Reveal delay={0.1}>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/produtos"
-              className={cn(buttonVariants({ variant: "goldSolid", size: "lg" }))}
-            >
-              Ver coleção
-            </Link>
-            <a
-              href={`https://wa.me/${siteConfig.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "onDark", size: "lg" }))}
-            >
-              Encomendar
-            </a>
-          </div>
-        </Reveal>
+    <section className="bg-cream pt-4 sm:pt-6">
+      <div className="container">
+        {/* Proporção 2:1 = a do arquivo, então a imagem aparece inteira (sem corte) */}
+        <div className="relative aspect-[2/1] w-full overflow-hidden rounded-lg">
+          <Image
+            src="/images/banner/renata-bolos-banner-1.png"
+            alt={`${siteConfig.name} — bolos de brigadeiro e salgados artesanais`}
+            fill
+            priority
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover"
+          />
+        </div>
       </div>
+
+      {/* H1 acessível (o título visual já está no banner) */}
+      <h1 className="sr-only">
+        {siteConfig.name} — bolos de brigadeiro e salgados artesanais
+      </h1>
+
+      {/* CTAs abaixo do banner */}
+      <Reveal delay={0.1}>
+        <div className="container flex flex-wrap justify-center gap-3 py-6 sm:py-8">
+          <Link
+            href="/produtos"
+            className={cn(buttonVariants({ variant: "goldSolid", size: "lg" }))}
+          >
+            Ver coleção
+          </Link>
+          <a
+            href={`https://wa.me/${siteConfig.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: "gold", size: "lg" }))}
+          >
+            Encomendar
+          </a>
+        </div>
+      </Reveal>
     </section>
   );
 }
