@@ -30,14 +30,14 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       {/* Texto */}
-      <div className="mt-4 flex flex-1 flex-col">
-        <h3 className="font-serif text-xl leading-snug text-chocolate transition-colors group-hover:text-gold">
+      <div className="mt-3 flex flex-1 flex-col sm:mt-4">
+        <h3 className="font-serif text-base leading-snug text-chocolate transition-colors group-hover:text-gold sm:text-xl">
           {product.name}
         </h3>
-        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-chocolate/60">
+        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-chocolate/60 sm:text-sm">
           {product.description}
         </p>
-        <p className="mt-3 text-sm text-chocolate/80">
+        <p className="mt-2 text-sm text-chocolate/80 sm:mt-3">
           {product.priceNote && (
             <span className="text-chocolate/50">{product.priceNote} </span>
           )}
